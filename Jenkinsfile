@@ -16,7 +16,7 @@ pipeline {
         AWS_DEFAULT_REGION = 'eu-west-3'
     }
     stages {
-        stage('Building Dokcker Images '){
+        stage('Building Docker Images'){
             steps{
                 script{
                     dockerLogin('sami_docker_hub_credentials')
@@ -40,7 +40,7 @@ pipeline {
                 }
             }
         }
-        stage('Initializing Terraform '){
+        stage('Initializing Terraform'){
             steps{
                 script{
                    dir('EKS_Cluster'){
@@ -49,7 +49,7 @@ pipeline {
                 }
             }
         }
-        stage('Planning and reviewing Infrastructure '){
+        stage('Planning and reviewing Infrastructure'){
             environment{
                 TF_VAR_vpc_cidr = "192.168.0.0/16"
             }
@@ -62,7 +62,7 @@ pipeline {
                 }
             }
         }
-         stage('Provisioning the Infrastructure |  creating EKS cluster'){
+         stage('Provisioning the Infrastructure | creating EKS cluster'){
             environment{
                 TF_VAR_vpc_cidr = "192.168.0.0/16"
             }
@@ -75,7 +75,7 @@ pipeline {
                 }
             }
         }
-        stage('Configuring AWS Acount in Jenkins server '){
+        stage('Configuring AWS Account in Jenkins server'){
             steps{
                 script{
                     sh 'aws eks update-kubeconfig --name my-eks-cluster' 
@@ -87,7 +87,7 @@ pipeline {
                 }
             }
         }
-        stage('Deploying the application '){
+        stage('Deploying the application'){
             steps{
                 script{
                     dir('EKS_Cluster/K8s_ConfigurationFiles'){

@@ -3,5 +3,5 @@ provider "aws" {
 }
 provider "kubernetes" {
   config_path    = "/var/lib/jenkins/.kube/config"
-  config_context = "arn:aws:eks:eu-west-3:211125306909:cluster/my-eks-cluster"
+  config_context = "arn:aws:eks:eu-west-3:<AWS_ACCOUNT_ID>:cluster/my-eks-cluster"
 }
